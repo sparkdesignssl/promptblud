@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>PromptBlud – The People's AI Prompt Library</title>
+  <meta name="description" content="10,000+ tested AI prompts for ChatGPT, Claude, Midjourney & more. Free to copy. Built by the community. Your blud for AI prompts."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,700;12..96,800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/main.css"/>
+</head>
+<body>
+
+<div class="ad-banner">Advertisement — PromptBlud is free. We earn from ads &amp; affiliate links.</div>
+
+<nav>
+  <a class="logo" href="index.html"><div class="logo-icon">⚡</div>Prompt<span>Blud</span></a>
+  <ul class="nav-links">
+    <li><a href="categories/chatgpt-prompts.html">ChatGPT</a></li>
+    <li><a href="categories/claude-prompts.html">Claude</a></li>
+    <li><a href="categories/midjourney-prompts.html">Midjourney</a></li>
+    <li><a href="categories/business-prompts.html">Business</a></li>
+    <li><a href="categories/writing-prompts.html">Writing</a></li>
+    <li><a href="submit/index.html" class="nav-submit">Submit a Prompt →</a></li>
+  </ul>
+  <button class="nav-mobile-btn" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-eyebrow">Your blud for AI prompts</div>
+  <h1>
+    <span class="line1">The People's</span>
+    <span class="line2">Prompt Library.</span>
+  </h1>
+  <p class="hero-sub">10,000+ tested prompts for ChatGPT, Claude, Midjourney &amp; more. Free to copy. Built by the community.</p>
+  <div class="search-wrap">
+    <div class="search-bar">
+      <input type="text" placeholder="Search prompts... cold email, logo design, study plan..." id="searchInput"/>
+      <button onclick="handleSearch()">Search</button>
+    </div>
+    <div class="search-tags">
+      <a href="categories/chatgpt-prompts.html" class="search-tag">Cold email</a>
+      <a href="categories/midjourney-prompts.html" class="search-tag">Logo design</a>
+      <a href="categories/writing-prompts.html" class="search-tag">Blog post</a>
+      <a href="categories/coding-prompts.html" class="search-tag">Debug code</a>
+      <a href="categories/business-prompts.html" class="search-tag">Business plan</a>
+      <a href="categories/study-prompts.html" class="search-tag">Study guide</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num">10,000+</div><div class="stat-label">Prompts</div></div>
+  <div class="stat"><div class="stat-num">8</div><div class="stat-label">AI Tools</div></div>
+  <div class="stat"><div class="stat-num">50k+</div><div class="stat-label">Monthly Users</div></div>
+  <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Free Forever</div></div>
+</div>
+
+<div class="ad-zone">📢 Advertisement — 728×90 Leaderboard</div>
+
+<!-- CATEGORIES -->
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">Browse by <span>Category</span></h2>
+  </div>
+  <div class="cat-pills">
+    <a href="categories/chatgpt-prompts.html" class="cat-pill">🤖 ChatGPT <span class="cat-pill-count">2,400+</span></a>
+    <a href="categories/midjourney-prompts.html" class="cat-pill">🎨 Midjourney <span class="cat-pill-count">1,800+</span></a>
+    <a href="categories/claude-prompts.html" class="cat-pill">✨ Claude <span class="cat-pill-count">1,200+</span></a>
+    <a href="categories/gemini-prompts.html" class="cat-pill">🔵 Gemini <span class="cat-pill-count">800+</span></a>
+    <a href="categories/business-prompts.html" class="cat-pill">💼 Business <span class="cat-pill-count">980+</span></a>
+    <a href="categories/writing-prompts.html" class="cat-pill">✍️ Writing <span class="cat-pill-count">850+</span></a>
+    <a href="categories/coding-prompts.html" class="cat-pill">💻 Coding <span class="cat-pill-count">620+</span></a>
+    <a href="categories/study-prompts.html" class="cat-pill">🎓 Study <span class="cat-pill-count">540+</span></a>
+  </div>
+</section>
+
+<div class="ad-zone">📢 Advertisement — 300×250 Rectangle</div>
+
+<!-- TRENDING PROMPTS -->
+<section class="section" style="padding-top:0;">
+  <div class="section-header">
+    <h2 class="section-title">🔥 Trending <span>Prompts</span></h2>
+    <a href="categories/chatgpt-prompts.html" class="view-all">View all →</a>
+  </div>
+  <div class="prompts-grid" id="homePrompts"></div>
+</section>
+
+<div class="ad-zone">📢 Advertisement — 728×90 Leaderboard</div>
+
+<!-- SUBMIT SECTION -->
+<div class="submit-section" id="submit">
+  <div class="submit-inner">
+    <div class="submit-info">
+      <div class="submit-badge">✨ Community</div>
+      <h2>Share Your <span>Best Prompts</span></h2>
+      <p>Got a prompt that consistently gets great results? Submit it to PromptBlud and help thousands of people get better results with AI. All submissions are reviewed before going live.</p>
+      <div class="submit-perks">
+        <div class="perk"><div class="perk-icon">👤</div>Get credited by name on your prompt</div>
+        <div class="perk"><div class="perk-icon">🌍</div>Reach 50,000+ monthly users</div>
+        <div class="perk"><div class="perk-icon">✅</div>Reviewed within 48 hours</div>
+        <div class="perk"><div class="perk-icon">🔗</div>Optional link back to your site or profile</div>
+      </div>
+    </div>
+    <div class="submit-form-wrap">
+      <div id="submitFormContainer">
+        <div class="form-grid">
+          <div class="form-row"><label class="form-label">Your Name *</label><input type="text" class="form-input" placeholder="e.g. Sanjay K." id="submitterName"/></div>
+          <div class="form-row"><label class="form-label">Website / X (optional)</label><input type="text" class="form-input" placeholder="twitter.com/yourhandle" id="submitterLink"/></div>
+        </div>
+        <div class="form-row"><label class="form-label">Prompt Title *</label><input type="text" class="form-input" placeholder="e.g. Write a High-Converting Cold Email" id="promptTitle"/></div>
+        <div class="form-grid">
+          <div class="form-row"><label class="form-label">AI Tool *</label>
+            <select class="form-select" id="promptTool">
+              <option value="">Select tool...</option>
+              <option>ChatGPT</option><option>Claude</option><option>Midjourney</option><option>Gemini</option><option>Other</option>
+            </select>
+          </div>
+          <div class="form-row"><label class="form-label">Category *</label>
+            <select class="form-select" id="promptCategory">
+              <option value="">Select category...</option>
+              <option>Business &amp; Marketing</option><option>Writing &amp; Blogging</option><option>Coding &amp; Dev</option>
+              <option>Image &amp; Design</option><option>Study &amp; Research</option><option>Productivity</option>
+              <option>Social Media</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row"><label class="form-label">The Prompt *</label>
+          <textarea class="form-textarea" placeholder="Paste your full prompt here. Use [brackets] for variables..." id="promptText"></textarea>
+        </div>
+        <div class="form-row"><label class="form-label">Why does it work? (optional)</label>
+          <textarea class="form-textarea" style="min-height:80px;" placeholder="Briefly explain what makes this effective..." id="promptTip"></textarea>
+        </div>
+        <button class="submit-btn" onclick="handleSubmit()">Submit My Prompt →</button>
+        <p class="form-note">Reviewed within 48hrs. You'll be credited by name when published.</p>
+      </div>
+      <div class="submit-success" id="submitSuccess">
+        <div style="font-size:3rem;margin-bottom:1rem;">🎉</div>
+        <h3>Prompt Submitted!</h3>
+        <p>We'll review it within 48 hours. If approved it'll go live with your name credited. Big up! 🙏</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<div class="newsletter-section">
+  <h2>Get Weekly Prompt Drops 🎁</h2>
+  <p>Fresh prompt packs every week. Be first to get new drops before they hit the site.</p>
+  <div class="newsletter-form">
+    <input type="email" placeholder="your@email.com"/>
+    <button>Subscribe Free</button>
+  </div>
+</div>
+
+<div class="ad-zone">📢 Advertisement — 300×250 Rectangle</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href="index.html"><div class="logo-icon">⚡</div>Prompt<span>Blud</span></a>
+      <p>The people's AI prompt library. Free, community-built, updated weekly. Your blud for AI prompts.</p>
+    </div>
+    <div class="footer-col"><h4>By Tool</h4><ul>
+      <li><a href="categories/chatgpt-prompts.html">ChatGPT Prompts</a></li>
+      <li><a href="categories/claude-prompts.html">Claude Prompts</a></li>
+      <li><a href="categories/midjourney-prompts.html">Midjourney Prompts</a></li>
+      <li><a href="categories/gemini-prompts.html">Gemini Prompts</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>By Use Case</h4><ul>
+      <li><a href="categories/business-prompts.html">Business</a></li>
+      <li><a href="categories/writing-prompts.html">Writing</a></li>
+      <li><a href="categories/coding-prompts.html">Coding</a></li>
+      <li><a href="categories/study-prompts.html">Study</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Site</h4><ul>
+      <li><a href="submit/index.html">Submit a Prompt</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Privacy Policy</a></li>
+      <li><a href="#">Affiliate Disclaimer</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 PromptBlud. All rights reserved.</span>
+    <span>Built by the community, for the community ⚡</span>
+  </div>
+</footer>
+
+<script src="assets/prompts-data.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>

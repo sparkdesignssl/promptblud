@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Submit a Prompt — PromptBlud</title>
+  <meta name="description" content="Share your best AI prompts with the PromptBlud community. Get credited by name and reach 50,000+ monthly users."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,700;12..96,800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../assets/main.css"/>
+</head>
+<body>
+<div class="ad-banner">Advertisement — PromptBlud is free. We earn from ads &amp; affiliate links.</div>
+<nav>
+  <a class="logo" href="../index.html"><div class="logo-icon">⚡</div>Prompt<span>Blud</span></a>
+  <ul class="nav-links">
+    <li><a href="../categories/chatgpt-prompts.html">ChatGPT</a></li>
+    <li><a href="../categories/claude-prompts.html">Claude</a></li>
+    <li><a href="../categories/midjourney-prompts.html">Midjourney</a></li>
+    <li><a href="../categories/business-prompts.html">Business</a></li>
+    <li><a href="../categories/writing-prompts.html">Writing</a></li>
+    <li><a href="index.html" class="nav-submit">Submit a Prompt →</a></li>
+  </ul>
+  <button class="nav-mobile-btn" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+</nav>
+
+<div class="breadcrumb"><a href="../index.html">Home</a><span>›</span>Submit a Prompt</div>
+
+<div class="page-hero">
+  <div class="page-hero-badge">✨ Community Submissions</div>
+  <h1>Share Your <em>Best Prompts</em></h1>
+  <p>Got a prompt that consistently gets great results? Submit it to PromptBlud and help thousands of people get better results with AI. All submissions are reviewed before going live — usually within 48 hours.</p>
+</div>
+
+<div class="ad-zone" style="margin-top:1.5rem;">📢 Advertisement</div>
+
+<div style="display:grid;grid-template-columns:1fr 340px;gap:2rem;padding:3rem 5%;max-width:1200px;margin:0 auto;">
+
+  <!-- MAIN FORM -->
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:2.5rem;">
+    <div id="formContainer">
+      <h2 style="font-size:1.4rem;font-weight:800;letter-spacing:-0.02em;margin-bottom:0.3rem;">Submit Your Prompt</h2>
+      <p style="color:var(--text2);font-size:0.88rem;margin-bottom:2rem;">Fill in the details below. The more detail you provide, the better your chances of approval.</p>
+
+      <div class="form-grid">
+        <div class="form-row">
+          <label class="form-label">Your Name *</label>
+          <input type="text" class="form-input" id="sName" placeholder="e.g. Sanjay K." />
+        </div>
+        <div class="form-row">
+          <label class="form-label">Website / X / LinkedIn (optional)</label>
+          <input type="text" class="form-input" id="sLink" placeholder="twitter.com/yourhandle" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label class="form-label">Prompt Title *</label>
+        <input type="text" class="form-input" id="sTitle" placeholder="e.g. Write a High-Converting Cold Email" />
+      </div>
+
+      <div class="form-grid">
+        <div class="form-row">
+          <label class="form-label">AI Tool *</label>
+          <select class="form-select" id="sTool">
+            <option value="">Select tool...</option>
+            <option>ChatGPT</option>
+            <option>Claude</option>
+            <option>Midjourney</option>
+            <option>Gemini</option>
+            <option>Stable Diffusion</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Category *</label>
+          <select class="form-select" id="sCategory">
+            <option value="">Select category...</option>
+            <option>Business &amp; Marketing</option>
+            <option>Writing &amp; Blogging</option>
+            <option>Coding &amp; Dev</option>
+            <option>Image &amp; Design</option>
+            <option>Study &amp; Research</option>
+            <option>Productivity</option>
+            <option>Social Media</option>
+            <option>Sales &amp; Outreach</option>
+            <option>Personal Development</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label class="form-label">The Full Prompt *</label>
+        <textarea class="form-textarea" id="sPrompt" style="min-height:160px;" placeholder="Paste your complete prompt here. Use [brackets] for variables the user should replace with their own content. Example: Write a cold email to [name] at [company]..."></textarea>
+        <div style="font-size:0.72rem;color:var(--text3);margin-top:0.4rem;">Use [square brackets] for variables. The cleaner and more complete, the better.</div>
+      </div>
+
+      <div class="form-row">
+        <label class="form-label">Why Does This Prompt Work? (optional but recommended)</label>
+        <textarea class="form-textarea" style="min-height:90px;" id="sTip" placeholder="Briefly explain what makes this prompt effective, when to use it, and any tips for getting the best results..."></textarea>
+      </div>
+
+      <div class="form-row">
+        <label class="form-label">Example Tags (comma separated, optional)</label>
+        <input type="text" class="form-input" id="sTags" placeholder="e.g. Email, Sales, B2B" />
+      </div>
+
+      <button class="submit-btn" onclick="handleFullSubmit()">Submit My Prompt →</button>
+      <p class="form-note" style="margin-top:1rem;">By submitting you agree your prompt may be published on PromptBlud with your name as credit. We review all submissions before publishing.</p>
+    </div>
+
+    <div id="successState" style="display:none;text-align:center;padding:3rem 1rem;">
+      <div style="font-size:4rem;margin-bottom:1rem;">🎉</div>
+      <h3 style="font-size:1.6rem;font-weight:800;margin-bottom:0.7rem;">Prompt Submitted!</h3>
+      <p style="color:var(--text2);margin-bottom:1.5rem;line-height:1.7;">We'll review it within 48 hours. If approved, it'll go live on PromptBlud with your name credited. Big up for contributing to the community! 🙏</p>
+      <a href="../index.html" style="display:inline-block;background:linear-gradient(135deg,var(--gold),#a07030);color:#000;padding:0.8rem 2rem;border-radius:10px;font-weight:700;text-decoration:none;font-size:0.9rem;">Browse More Prompts →</a>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div style="display:flex;flex-direction:column;gap:1.5rem;">
+    <!-- Guidelines -->
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.5rem;">
+      <h4 style="font-size:0.85rem;font-weight:700;margin-bottom:1rem;color:var(--text);">✅ What Gets Approved</h4>
+      <div style="display:flex;flex-direction:column;gap:0.8rem;">
+        <div style="display:flex;gap:0.6rem;font-size:0.83rem;color:var(--text2);">
+          <span style="color:var(--green);flex-shrink:0;">✓</span>
+          Prompts you've personally tested and gotten great results with
+        </div>
+        <div style="display:flex;gap:0.6rem;font-size:0.83rem;color:var(--text2);">
+          <span style="color:var(--green);flex-shrink:0;">✓</span>
+          Specific, detailed prompts with clear use cases
+        </div>
+        <div style="display:flex;gap:0.6rem;font-size:0.83rem;color:var(--text2);">
+          <span style="color:var(--green);flex-shrink:0;">✓</span>
+          Prompts with [variables] clearly marked
+        </div>
+        <div style="display:flex;gap:0.6rem;font-size:0.83rem;color:var(--text2);">
+          <span style="color:var(--green);flex-shrink:0;">✓</span>
+          Unique approaches not already in our library
+        </div>
+      </div>
+      <div style="border-top:1px solid var(--border);margin-top:1rem;padding-top:1rem;">
+        <h4 style="font-size:0.85rem;font-weight:700;margin-bottom:0.8rem;color:var(--text);">❌ What Gets Rejected</h4>
+        <div style="display:flex;flex-direction:column;gap:0.6rem;">
+          <div style="display:flex;gap:0.6rem;font-size:0.83rem;color:var(--text2);">
+            <span style="color:#ff6b6b;flex-shrink:0;">✗</span>Vague or overly generic prompts
+          </div>
+          <div style="display:flex;gap:0.6rem;font-size:0.83rem;color:var(--text2);">
+            <span style="color:#ff6b6b;flex-shrink:0;">✗</span>Duplicate prompts already in the library
+          </div>
+          <div style="display:flex;gap:0.6rem;font-size:0.83rem;color:var(--text2);">
+            <span style="color:#ff6b6b;flex-shrink:0;">✗</span>Harmful or misleading content
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Why submit -->
+    <div style="background:linear-gradient(135deg,rgba(201,168,76,0.06),transparent);border:1px solid rgba(201,168,76,0.15);border-radius:14px;padding:1.5rem;">
+      <h4 style="font-size:0.85rem;font-weight:700;margin-bottom:1rem;color:var(--gold);">⚡ Why Submit?</h4>
+      <div style="display:flex;flex-direction:column;gap:0.8rem;">
+        <div style="display:flex;gap:0.7rem;align-items:center;font-size:0.83rem;color:var(--text2);">
+          <span style="font-size:1.1rem;">👤</span>Get credited by name on your prompt
+        </div>
+        <div style="display:flex;gap:0.7rem;align-items:center;font-size:0.83rem;color:var(--text2);">
+          <span style="font-size:1.1rem;">🌍</span>Reach 50,000+ monthly users
+        </div>
+        <div style="display:flex;gap:0.7rem;align-items:center;font-size:0.83rem;color:var(--text2);">
+          <span style="font-size:1.1rem;">🔗</span>Optional backlink to your site or profile
+        </div>
+        <div style="display:flex;gap:0.7rem;align-items:center;font-size:0.83rem;color:var(--text2);">
+          <span style="font-size:1.1rem;">🤝</span>Build the community with other AI users
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-ad">📢 AD — 300×250</div>
+  </div>
+</div>
+
+<div class="ad-zone">📢 Advertisement</div>
+<div class="newsletter-section">
+  <h2>Get Weekly Prompt Drops 🎁</h2>
+  <p>Fresh prompt packs every week. No spam ever.</p>
+  <div class="newsletter-form"><input type="email" placeholder="your@email.com"/><button>Subscribe Free</button></div>
+</div>
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href="../index.html"><div class="logo-icon">⚡</div>Prompt<span>Blud</span></a>
+      <p>The people's AI prompt library. Free, community-built, updated weekly.</p>
+    </div>
+    <div class="footer-col"><h4>By Tool</h4><ul>
+      <li><a href="../categories/chatgpt-prompts.html">ChatGPT Prompts</a></li>
+      <li><a href="../categories/claude-prompts.html">Claude Prompts</a></li>
+      <li><a href="../categories/midjourney-prompts.html">Midjourney Prompts</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>By Use Case</h4><ul>
+      <li><a href="../categories/business-prompts.html">Business</a></li>
+      <li><a href="../categories/writing-prompts.html">Writing</a></li>
+      <li><a href="../categories/coding-prompts.html">Coding</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Site</h4><ul>
+      <li><a href="index.html">Submit a Prompt</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Privacy Policy</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 PromptBlud. All rights reserved.</span>
+    <span>Built by the community ⚡</span>
+  </div>
+</footer>
+
+<script src="../assets/prompts-data.js"></script>
+<script src="../assets/main.js"></script>
+<script>
+function handleFullSubmit() {
+  const name = document.getElementById('sName').value.trim();
+  const title = document.getElementById('sTitle').value.trim();
+  const tool = document.getElementById('sTool').value;
+  const category = document.getElementById('sCategory').value;
+  const prompt = document.getElementById('sPrompt').value.trim();
+  if (!name || !title || !tool || !category || !prompt) {
+    alert('Please fill in all required fields marked with *');
+    return;
+  }
+  document.getElementById('formContainer').style.display = 'none';
+  document.getElementById('successState').style.display = 'block';
+}
+</script>
+</body>
+</html>
